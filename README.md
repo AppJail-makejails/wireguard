@@ -4,7 +4,7 @@ WireGuard is a communication protocol and free and open-source software that imp
 
 wikipedia.org/wiki/WireGuard
 
-<img src="https://camo.githubusercontent.com/0b0f5c145e201e0481fd5ff786e1757eb40ee6f5a14fd4b3da4182883f8f4143/68747470733a2f2f75706c6f61642e77696b696d656469612e6f72672f77696b6970656469612f636f6d6d6f6e732f392f39382f4c6f676f5f6f665f5769726547756172642e737667" width="30%" height="auto" alt="WireGuard logo">
+<img src="https://upload.wikimedia.org/wikipedia/commons/9/98/Logo_of_WireGuard.svg" width="30%" height="auto" alt="WireGuard logo">
 
 ## How to use this Makejail
 
