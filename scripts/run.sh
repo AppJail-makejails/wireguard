@@ -221,7 +221,7 @@ del()
 
 route_del()
 {
-    route -q -n add -inet "$1/32" -interface "${WG_IFACE}"
+    route -q -n delete -inet "$1/32" -interface "${WG_IFACE}"
 }
 
 get-addr()
