@@ -45,5 +45,7 @@ COPY wg-xcaler.sh /usr/local/bin/wg-xcaler
 
 RUN chmod +x /usr/local/bin/wg-xcaler
 
+VOLUME ["/usr/local/etc/wireguard"]
+
 ENTRYPOINT ["wg-xcaler"]
 CMD ["init"]

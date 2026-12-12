@@ -349,6 +349,12 @@ $ appjail oci exec wireguard wg-xcaler show peer://users/dtxdf@disroot.org/lapto
 * `WG_PERSISTENTKEEPALIVE` (optional): See `PersistentKeepalive` in `wg(8)`.
 * `WG_PORT` (default: `51820`): See `ListenPort` in `wg(8)`.
 
+### Volumes
+
+| Name | Owner | Group | Perm | Type | Mountpoint |
+| --- | --- | --- | --- | --- | --- |
+| appjail-c40422824c-usr_local_etc_wireguard | `${PUID}` | `${PGID}` | - | - | /usr/local/etc/wireguard |
+
 ## OCI Configuration
 
 ```yaml
