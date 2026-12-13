@@ -1,0 +1,49 @@
+services:
+  wireguard:
+    image: ghcr.io/appjail-makejails/wireguard:15.1
+    restart: unless-stopped
+    ports:
+      - 51820:51820/udp
+    volumes:
+      - /containers/wireguard/usr_local_etc_wireguard:/usr/local/etc/wireguard
+    environment:
+      WG_ALLOWEDIPS: ""
+      WG_DNS: ""
+      WG_ENDPOINT: ""
+      WG_MTU: ""
+      WG_NETWORK: 192.168.7.0/24
+      WG_PERSISTENTKEEPALIVE: ""
+      WG_PORT: "51820"
+x-daemonless:
+  title: WireGuard
+  description: WireGuard is a communication protocol and free and open-source software that implements encrypted virtual private networks (VPNs), and was designed with the goals of ease of use, high speed performance, and low attack surface. It aims to be smaller and better performing than IPsec and OpenVPN, two common tunneling protocols. The WireGuard protocol passes traffic over UDP.
+  category: Networking
+  upstream_url: https://github.com/WireGuard/wireguard-tools
+  web_url: https://www.wireguard.com
+  appjail: true
+  docs:
+    ports:
+      51820/udp: WireGuard VPN (UDP)
+    volumes:
+      /usr/local/etc/wireguard:
+        desc: Server keys, peers and tunnel settings
+        level: primary
+    env:
+      WG_ALLOWEDIPS:
+        desc: See `AllowedIPs` in `wg(8)`. If you do not set this environment variable, the network address will be used.
+        optional: true
+      WG_DNS:
+        desc: See `DNS` in `wg-quick(8)`.
+        optional: true
+      WG_ENDPOINT:
+        desc: See `Endpoint` in `wg(8)`.
+      WG_MTU:
+        desc: See `MTU` in `wg-quick(8)`.
+        optional: true
+      WG_NETWORK:
+        desc: Network address.
+      WG_PERSISTENTKEEPALIVE:
+        desc: See `PersistentKeepalive` in `wg(8)`.
+        optional: true
+      WG_PORT:
+        desc: See `ListenPort` in `wg(8)`.

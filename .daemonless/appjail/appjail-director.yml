@@ -1,0 +1,26 @@
+options:
+  - virtualnet: ':<random> default'
+  - nat:
+  - label: 'load-kld:1'
+  - label: 'load-kld.load-wg:if_wg'
+services:
+  wireguard:
+    options:
+      - container: 'args:--pull'
+      - template: !ENV '${PWD}/template.conf'
+      - expose: !ENV '${WEB_PORT}:51820 proto:udp'
+    oci:
+      user: root
+      environment:
+        - WG_ENDPOINT: !ENV '${WG_ENDPOINT}'
+        - WG_ALLOWEDIPS: !ENV '${WG_ALLOWEDIPS}'
+        - WG_DNS: !ENV '${WG_DNS}'
+        - WG_MTU: !ENV '${WG_MTU}'
+        - WG_NETWORK: !ENV '${WG_NETWORK}'
+        - WG_PERSISTENTKEEPALIVE: !ENV '${WG_PERSISTENTKEEPALIVE}'
+        - WG_PORT: !ENV '${WG_PORT}'
+    volumes:
+      - wireguard: /usr/local/etc/wireguard
+volumes:
+  wireguard:
+    device: !ENV '${WIREGUARD_DATA}'

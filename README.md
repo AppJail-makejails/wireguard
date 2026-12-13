@@ -63,7 +63,7 @@ $ appjail oci exec wireguard wg-xcaler check peer://users/nonexistent@example.or
 To obtain the IPv4 address of the specified peer:
 
 ```console
-$ appjail oci exec wireguard wg-xcaler get-addr peer://users/DtxdF@disroot.org/laptop
+$ appjail oci exec wireguard wg-xcaler get-addr peer://users/dtxdf@disroot.org/laptop
 192.168.7.2
 ```
 
