@@ -1,6 +1,6 @@
 services:
   wireguard:
-    image: ghcr.io/appjail-makejails/wireguard:15.1
+    image: ghcr.io/appjail-makejails/wireguard:15.2
     restart: unless-stopped
     ports:
       - 51820:51820/udp
